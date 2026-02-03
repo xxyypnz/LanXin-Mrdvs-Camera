@@ -13,3 +13,9 @@ main
 # 忽略编辑器配置
 .vscode/
 .idea/
+
+# 忽略模型权重文件
+*.pkl
+
+# 忽略 python 缓存
+__pycache__/

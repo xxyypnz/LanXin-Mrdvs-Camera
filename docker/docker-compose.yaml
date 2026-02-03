@@ -1,0 +1,22 @@
+version: '3.8'
+services:
+  det2_server:
+    image: mrdvs_image
+    container_name: det2_service
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    ports:
+      - "8000:8000"
+    volumes:
+      # 【建议】挂载文件夹，这样模型文件和脚本都在里面
+      - D:/Learning/MyProject/Master/computer-version/Lanxin-MRDVS/Demo/ver-C++/docker:/app
+    shm_size: '8gb'
+    working_dir: /app
+    # 确保运行命令是针对当前目录的
+    command: python /app/det2.py
+    restart: always
